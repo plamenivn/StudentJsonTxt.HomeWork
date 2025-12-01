@@ -29,12 +29,13 @@ namespace StudentJsonTxt.Repositories
             if (!File.Exists(_filePath))
                 return list;
 
-            string[] lines = File.ReadAllLines(_filePath);
+            var lines = File.ReadAllLines(_filePath);
 
-            foreach (string line in lines)
+            foreach (var line in lines)
             {
+                Console.WriteLine(line);
 
-                string[] parts = line.Split(';');
+                var parts = line.Split(';');
                 string name = parts[0];
                 int grade = int.Parse(parts[1]);
 
